@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070d1c">
+  <title>ORBITAL — Последний виток</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ORBITAL">
+        <span class="brand-mark">◉</span><span>ORBITAL<span class="brand-dim"> / MISSION CONTROL</span></span>
+      </a>
+      <div class="top-status"><span class="live-dot"></span><span id="connection">СИСТЕМА АКТИВНА</span><button class="top-action" id="rulesBtn">? ПРАВИЛА</button><button class="top-action sound-toggle" id="soundBtn" aria-pressed="true">♫ ЗВУК: ВКЛ</button><span class="version">SIM v5.0</span></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> ПРОЕКТ 27 · ОРБИТАЛЬНАЯ МЕХАНИКА</div>
+        <h1>ПОСЛЕДНИЙ <span>ВИТОК</span></h1>
+        <p class="subtitle">Удержи спутник на орбите. Атмосфера не прощает ошибок.</p>
+      </div>
+      <div class="mission-chip"><span class="chip-label">МИССИЯ</span><strong>OR-027</strong><span class="chip-state" id="missionState">ОЖИДАНИЕ ЗАПУСКА</span></div>
+    </section>
+
+    <section class="dashboard">
+      <div class="main-column">
+        <div class="panel viewport-panel">
+          <div class="panel-head"><div><span class="panel-kicker">01 / ВИЗУАЛИЗАЦИЯ</span><h2>Орбитальная карта</h2></div><div class="map-legend"><span><i class="legend-orbit"></i> ОРБИТА</span><span><i class="legend-sat"></i> СПУТНИК</span></div></div>
+          <div class="space-view">
+            <canvas id="spaceCanvas" aria-label="Визуализация спутника на орбите вокруг Земли"></canvas>
+            <div class="view-label label-earth">ЗЕМЛЯ <span>EARTH</span></div>
+            <div class="view-label label-altitude">ВЫСОТА <b id="mapAltitude">220.0 км</b></div>
+            <div class="view-coords" id="mapStatus">ОРБИТА СТАБИЛЬНА</div>
+          </div>
+          <div class="telemetry-grid">
+            <div class="telemetry"><span class="metric-name">ВЫСОТА ОРБИТЫ</span><strong id="altitude">220.0 <small>км</small></strong><div class="meter"><i id="altMeter"></i></div></div>
+            <div class="telemetry"><span class="metric-name">ОРБИТАЛЬНАЯ СКОРОСТЬ</span><strong id="speed">7.78 <small>км/с</small></strong><div class="metric-note">Средняя скорость спутника</div></div>
+            <div class="telemetry"><span class="metric-name">ТЕМПЕРАТУРА</span><strong id="temperature">24 <small>°C</small></strong><div class="meter heat"><i id="heatMeter"></i></div></div>
+            <div class="telemetry"><span class="metric-name">ОСТАТОК ТОПЛИВА</span><strong id="fuel">72 <small>%</small></strong><div class="meter fuel"><i id="fuelMeter"></i></div></div>
+            <div class="telemetry battery-telemetry"><span class="metric-name">ЭНЕРГИЯ БАТАРЕИ</span><strong id="battery">58 <small>%</small></strong><div class="meter battery"><i id="batteryMeter"></i></div></div>
+            <div class="telemetry integrity-telemetry"><span class="metric-name">ЦЕЛОСТНОСТЬ КОРПУСА</span><strong id="integrity">100 <small>%</small></strong><div class="meter integrity"><i id="integrityMeter"></i></div></div>
+          </div>
+        </div>
+
+        <div class="panel chart-panel">
+          <div class="panel-head"><div><span class="panel-kicker">02 / ДИНАМИКА</span><h2>Изменение высоты</h2></div><span class="chart-unit">км · история полёта</span></div>
+          <div class="chart-wrap"><canvas id="historyCanvas" aria-label="График изменения высоты спутника"></canvas></div>
+          <div class="chart-foot"><span><i class="legend-line"></i> ФАКТИЧЕСКАЯ ВЫСОТА</span><span id="trend">ОЖИДАНИЕ ДАННЫХ</span></div>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <div class="panel mission-panel">
+          <div class="panel-head"><div><span class="panel-kicker">03 / ЦЕЛЬ</span><h2>Задача полёта</h2></div><span class="target-icon">◎</span></div>
+          <p class="mission-copy">Продержись <b>150 секунд</b>. Удерживай высоту 170–240 км, следи за перегревом, батареей и повреждениями.</p>
+          <div class="mission-progress"><div class="progress-label"><span>ВРЕМЯ МИССИИ</span><b id="missionTime">00:00 / 02:30</b></div><div class="progress-track"><i id="missionProgress"></i></div></div>
+          <div class="objective"><span class="objective-dot"></span><span>Безопасная высота</span><b>180–260 км в финале</b></div>
+          <div class="objective"><span class="objective-dot"></span><span>Температура корпуса</span><b>ниже 650 °C</b></div>
+          <div class="event-box" id="eventBox"><span class="event-icon">⌁</span><span><b id="eventTitle">ОПАСНОСТИ НЕ ОБНАРУЖЕНЫ</b><small id="eventText">Сканирование космической погоды…</small></span></div>
+        </div>
+
+        <div class="panel controls-panel">
+          <div class="panel-head"><div><span class="panel-kicker">04 / УПРАВЛЕНИЕ</span><h2>Коррекция орбиты</h2></div><span class="control-icon">⌁</span></div>
+          <div class="control-block">
+            <div class="control-title"><label for="maneuver">ТИП МАНЁВРА</label></div>
+            <select id="maneuver" class="game-select">
+              <option value="raise">Разгон — поднять орбиту</option>
+              <option value="brake">Торможение — снизить орбиту</option>
+            </select>
+            <div class="control-title thrust-title"><label for="thrust">МОЩНОСТЬ ИМПУЛЬСА</label><strong><span id="thrustValue">45</span><small>%</small></strong></div>
+            <input id="thrust" type="range" min="10" max="100" value="45">
+            <div class="range-labels"><span>10% · ЭКОНОМ</span><span>100% · МАКСИМУМ</span></div>
+          </div>
+          <button class="burn-button" id="burnBtn" disabled><span class="burn-symbol">▲</span><span><b>ВЫПОЛНИТЬ МАНЁВР</b><small id="burnSub">ИЗМЕНИТЬ ПАРАМЕТРЫ ОРБИТЫ</small></span><span class="button-arrow">↗</span></button>
+          <div class="control-hint" id="burnHint">Выбирай тип и мощность манёвра — топливо ограничено.</div>
+          <div class="systems-row">
+            <button class="system-button active" id="solarBtn" disabled><span class="system-icon">☼</span><span><b>СОЛНЕЧНЫЕ ПАНЕЛИ</b><small id="solarState">РАЗЛОЖЕНЫ · ЗАРЯД</small></span></button>
+            <button class="system-button" id="shieldBtn" disabled><span class="system-icon">⬡</span><span><b>ТЕПЛОЗАЩИТА</b><small id="shieldState">ВЫКЛЮЧЕНА</small></span></button>
+          </div>
+          <div class="control-hint system-hint">Панели: +0,79%/с. Теплозащита: −1,15%/с. Выключай защиту, когда температура безопасна.</div>
+          <button class="repair-button" id="repairBtn" disabled>✚ АВАРИЙНЫЙ РЕМОНТ <small>−15% ТОПЛИВА · −20% ЭНЕРГИИ · +35% КОРПУСА</small></button>
+          <div class="divider"></div>
+          <div class="time-controls"><span class="metric-name">СКОРОСТЬ ВРЕМЕНИ</span><div class="speed-buttons"><button class="speed-btn active" data-speed="1">×1</button><button class="speed-btn" data-speed="2">×2</button><button class="speed-btn" data-speed="4">×4</button></div></div>
+          <button class="start-button" id="startBtn"><span>▶</span> НАЧАТЬ МИССИЮ</button>
+          <button class="reset-button" id="resetBtn">↺ Перезапустить симуляцию</button>
+        </div>
+
+        <div class="panel log-panel">
+          <div class="panel-head"><div><span class="panel-kicker">05 / ТЕЛЕМЕТРИЯ</span><h2>Журнал событий</h2></div><span class="log-live">● LIVE</span></div>
+          <div class="log-list" id="logList"><div class="log-entry"><time>00:00</time><span>Ожидание запуска миссии…</span></div></div>
+        </div>
+      </aside>
+    </section>
+    <footer><span>ORBITAL SIMULATION LAB <b>·</b> УЧЕБНАЯ МОДЕЛЬ</span><span>Модель сопротивления атмосферы упрощена и не предназначена для реальных расчётов.</span></footer>
+  </main>
+
+  <div class="event-overlay hidden" id="eventOverlay" role="alertdialog" aria-live="assertive">
+    <div class="event-alert-card"><div class="alert-kicker"><span class="alert-pulse"></span> ЭКСТРЕННОЕ ПРЕДУПРЕЖДЕНИЕ · <span id="eventCountdown">10</span> СЕК</div><div class="alert-symbol" id="alertSymbol">⚠</div><h2 id="alertTitle">ОПАСНОЕ СОБЫТИЕ</h2><p id="alertDescription">Немедленно выполни действие!</p><div class="alert-action" id="alertAction">ТРЕБУЕТСЯ РЕАКЦИЯ</div><button class="alert-ack" id="alertAck">ПОНЯТНО</button></div>
+  </div>
+  <div class="modal hidden" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle"><div class="rules-card"><button class="modal-close" id="rulesClose" aria-label="Закрыть">×</button><div class="eyebrow">ORBITAL / BRIEFING</div><h2 id="rulesTitle">ПРАВИЛА МИССИИ</h2><p>Это игра на реакцию. События появляются внезапно — прочитай предупреждение и быстро выполни нужное действие.</p><div class="rule-row"><b>☄ ОБЛАКО ЧАСТИЦ</b><span>СЛОЖИ СОЛНЕЧНЫЕ ПАНЕЛИ — иначе корпус быстро получит повреждения.</span></div><div class="rule-row"><b>☀ СОЛНЕЧНАЯ БУРЯ</b><span>Временно отключи панели и экономь заряд. После бури снова разложи их.</span></div><div class="rule-row"><b>♨ ТЕРМИЧЕСКИЙ ВЫБРОС</b><span>Немедленно включи теплозащиту. После охлаждения отключи её, чтобы сберечь энергию.</span></div><div class="rule-row"><b>⚡ УТЕЧКА ЭНЕРГИИ</b><span>Включи/выключи панели, чтобы сбросить повреждённый контур (переключи их дважды).</span></div><div class="rule-row"><b>🎯 ПОБЕДА</b><span>Доживи до конца 150 секунд: высота 170–240 км, корпус ≥65%, батарея ≥15%, температура ниже 500 °C.</span></div><p class="rules-note">Подсказки появляются крупно по центру экрана. Звук можно отключить в верхней панели.</p><button class="start-button" id="rulesGotIt">ПОНЯТНО, НАЧАТЬ МИССИЮ</button></div></div>
+  <div class="modal hidden" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="result-card"><div class="result-orbit">◉</div><div class="eyebrow" id="resultEyebrow">МИССИЯ ЗАВЕРШЕНА</div><h2 id="resultTitle">ОРБИТА СОХРАНЕНА</h2><p id="resultText">Ты выполнил задачу и удержал спутник на орбите.</p><div class="result-stats"><div><span>ВРЕМЯ</span><b id="resultTime">02:30</b></div><div><span>ВЫСОТА</span><b id="resultAltitude">220 км</b></div><div><span>ТОПЛИВО</span><b id="resultFuel">100%</b></div></div><button class="start-button" id="againBtn">↻ НОВАЯ МИССИЯ</button></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
