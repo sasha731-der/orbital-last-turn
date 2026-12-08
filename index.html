@@ -9,7 +9,73 @@
 </head>
 <body>
   <div class="stars"></div>
-  <main class="app">
+
+  <!-- ЭКРАН ПРЕДПОЛЁТНОГО ВВОДА ПАРАМЕТРОВ -->
+  <div class="setup-screen" id="setupScreen">
+    <div class="setup-shell">
+      <header class="setup-topbar">
+        <a class="brand" href="#" aria-label="ORBITAL">
+          <span class="brand-mark">◉</span><span>ORBITAL<span class="brand-dim"> / PRE-FLIGHT</span></span>
+        </a>
+        <div class="top-status">
+          <span class="live-dot"></span><span>СИСТЕМА ГОТОВА</span>
+          <button class="top-action" id="setupRulesBtn">? ПРАВИЛА</button>
+        </div>
+      </header>
+
+      <div class="setup-grid">
+        <div class="setup-intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> ПРОЕКТ 27 · ПРЕДПОЛЁТНАЯ ПОДГОТОВКА</div>
+          <h1>ПАРАМЕТРЫ <span>ОРБИТЫ</span></h1>
+          <p class="subtitle">Введи начальные параметры спутника. От них зависит запас ресурсов и сложность миссии.</p>
+          <div class="setup-note">
+            <b>Совет:</b> безопасный коридор высоты — 170–240 км. Слишком низкая орбита быстро приведёт к торможению в атмосфере.
+          </div>
+        </div>
+
+        <form class="setup-card" id="setupForm" novalidate>
+          <div class="setup-card-head">
+            <span class="panel-kicker">ORBITAL / START CONFIG</span>
+            <h2>НАЧАЛЬНЫЕ ПАРАМЕТРЫ</h2>
+          </div>
+
+          <div class="param-grid">
+            <label class="param-field" for="paramAltitude">
+              <span>ВЫСОТА ОРБИТЫ</span>
+              <div class="param-input"><input id="paramAltitude" type="number" min="170" max="240" step="1" value="188" inputmode="decimal"><b>км</b></div>
+              <small>170–240 км</small>
+            </label>
+
+            <label class="param-field" for="paramVelocity">
+              <span>ОРБИТАЛЬНАЯ СКОРОСТЬ</span>
+              <div class="param-input"><input id="paramVelocity" type="number" min="7.60" max="7.95" step="0.01" value="7.78" inputmode="decimal"><b>км/с</b></div>
+              <small>7,60–7,95 км/с</small>
+            </label>
+
+            <label class="param-field" for="paramFuel">
+              <span>ЗАПАС ТОПЛИВА</span>
+              <div class="param-input"><input id="paramFuel" type="number" min="20" max="90" step="1" value="54" inputmode="decimal"><b>%</b></div>
+              <small>20–90%</small>
+            </label>
+
+            <label class="param-field" for="paramBattery">
+              <span>ЗАРЯД БАТАРЕИ</span>
+              <div class="param-input"><input id="paramBattery" type="number" min="20" max="95" step="1" value="58" inputmode="decimal"><b>%</b></div>
+              <small>20–95%</small>
+            </label>
+          </div>
+
+          <div class="setup-risk" id="setupRisk">Сложность: сбалансированная</div>
+          <div class="setup-error hidden" id="setupError" role="alert"></div>
+
+          <button type="submit" class="start-button" id="setupStart"><span>▶</span> ЗАПУСТИТЬ МИССИЮ</button>
+          <p class="setup-footnote">Миссия длится 150 секунд. Следи за высотой, нагревом, батареей и целостностью корпуса.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <main class="app is-hidden" id="appMain">
     <header class="topbar">
       <a class="brand" href="#" aria-label="ORBITAL">
         <span class="brand-mark">◉</span><span>ORBITAL<span class="brand-dim"> / MISSION CONTROL</span></span>
