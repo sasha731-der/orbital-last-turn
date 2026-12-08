@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#070d1c">
   <title>ORBITAL — Последний виток</title>
   <link rel="stylesheet" href="style.css">
@@ -10,7 +10,7 @@
 <body>
   <div class="stars"></div>
 
-  <!-- ЭКРАН ПРЕДПОЛЁТНОГО ВВОДА ПАРАМЕТРОВ -->
+  <!-- ЭКРАН ПРЕДПОЛЁТНОГО ВВОДА -->
   <div class="setup-screen" id="setupScreen">
     <div class="setup-shell">
       <header class="setup-topbar">
@@ -45,19 +45,16 @@
               <div class="param-input"><input id="paramAltitude" type="number" min="170" max="240" step="1" value="188" inputmode="decimal"><b>км</b></div>
               <small>170–240 км</small>
             </label>
-
             <label class="param-field" for="paramVelocity">
               <span>ОРБИТАЛЬНАЯ СКОРОСТЬ</span>
               <div class="param-input"><input id="paramVelocity" type="number" min="7.60" max="7.95" step="0.01" value="7.78" inputmode="decimal"><b>км/с</b></div>
               <small>7,60–7,95 км/с</small>
             </label>
-
             <label class="param-field" for="paramFuel">
               <span>ЗАПАС ТОПЛИВА</span>
               <div class="param-input"><input id="paramFuel" type="number" min="20" max="90" step="1" value="54" inputmode="decimal"><b>%</b></div>
               <small>20–90%</small>
             </label>
-
             <label class="param-field" for="paramBattery">
               <span>ЗАРЯД БАТАРЕИ</span>
               <div class="param-input"><input id="paramBattery" type="number" min="20" max="95" step="1" value="58" inputmode="decimal"><b>%</b></div>
@@ -75,6 +72,61 @@
     </div>
   </div>
 
+  <!-- МОБИЛЬНЫЙ ИГРОВОЙ ЭКРАН -->
+  <div class="mobile-game hidden" id="mobileGame">
+    <header class="mg-top">
+      <span class="mg-brand">◉ ORBITAL</span>
+      <span class="mg-state" id="mMissionState">ОЖИДАНИЕ</span>
+      <button class="mg-icon-btn" id="mRulesBtn" aria-label="Правила">?</button>
+      <button class="mg-icon-btn" id="mSoundBtn" aria-label="Звук">♫</button>
+      <button class="mg-icon-btn" id="mRestartBtn" aria-label="Перезапуск">↺</button>
+    </header>
+
+    <div class="mg-progress">
+      <div class="mg-progress-track"><i id="mMissionProgress"></i></div>
+      <span class="mg-time" id="mTime">00:00 / 02:30</span>
+    </div>
+
+    <div class="mg-hud">
+      <div class="mg-metric" id="mAltMetric"><span>ВЫСОТА</span><b id="mAltitude">188.0<small>км</small></b></div>
+      <div class="mg-metric" id="mTempMetric"><span>ТЕМП</span><b id="mTemp">24<small>°C</small></b></div>
+      <div class="mg-metric" id="mBatteryMetric"><span>БАТАРЕЯ</span><b id="mBattery">58<small>%</small></b></div>
+      <div class="mg-metric" id="mFuelMetric"><span>ТОПЛИВО</span><b id="mFuel">54<small>%</small></b></div>
+      <div class="mg-metric" id="mHullMetric"><span>КОРПУС</span><b id="mHull">100<small>%</small></b></div>
+      <div class="mg-metric" id="mSpeedMetric"><span>СКОРОСТЬ</span><b id="mSpeed">7.78</b></div>
+    </div>
+
+    <div class="mg-canvas-wrap">
+      <canvas id="mCanvas"></canvas>
+      <div class="mg-event-pill hidden" id="mEventPill">
+        <div class="mg-event-row">
+          <span class="mg-event-icon" id="mEventIcon">⚡</span>
+          <b id="mEventTitle">СОБЫТИЕ</b>
+          <span class="mg-event-countdown" id="mEventCountdown">10</span>
+        </div>
+        <div class="mg-event-action" id="mEventAction">ТРЕБУЕТСЯ ДЕЙСТВИЕ</div>
+      </div>
+    </div>
+
+    <div class="mg-controls">
+      <div class="mg-burn-row">
+        <select id="mManeuver" class="mg-select">
+          <option value="raise">▲ Разгон</option>
+          <option value="brake">▼ Тормоз</option>
+        </select>
+        <input type="range" id="mThrust" min="10" max="100" value="38" class="mg-slider">
+        <span class="mg-thrust-val" id="mThrustValue">38%</span>
+      </div>
+      <div class="mg-action-grid">
+        <button class="mg-action" id="mBurnBtn" disabled><span class="mg-action-icon">▲</span><span class="mg-action-label">МАНЁВР</span></button>
+        <button class="mg-action active" id="mSolarBtn" disabled><span class="mg-action-icon">☼</span><span class="mg-action-label">ПАНЕЛИ</span></button>
+        <button class="mg-action" id="mShieldBtn" disabled><span class="mg-action-icon">⬡</span><span class="mg-action-label">ЗАЩИТА</span></button>
+        <button class="mg-action" id="mRepairBtn" disabled><span class="mg-action-icon">✚</span><span class="mg-action-label">РЕМОНТ</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ДЕСКТОПНЫЙ ЭКРАН -->
   <main class="app is-hidden" id="appMain">
     <header class="topbar">
       <a class="brand" href="#" aria-label="ORBITAL">
