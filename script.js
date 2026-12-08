@@ -126,6 +126,7 @@ function updateSetupRisk() {
 function showSetup() {
   cancelAnimationFrame(raf);
   if (s) s.running = false;
+  document.body.classList.remove('in-game');
   $('appMain').classList.add('is-hidden');
   $('mobileGame').classList.add('hidden');
   $('setupScreen').classList.remove('is-hidden');
@@ -134,6 +135,7 @@ function showSetup() {
   syncSetupInputs(); updateSetupRisk();
 }
 function showGame() {
+  document.body.classList.add('in-game');
   $('setupScreen').classList.add('is-hidden');
   if (isMobile()) {
     $('mobileGame').classList.remove('hidden');
